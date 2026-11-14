@@ -46,6 +46,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.miferstlab.binauralbeats.BuildConfig
 import com.miferstlab.binauralbeats.R
+import com.miferstlab.binauralbeats.data.Entitlements
 import com.miferstlab.binauralbeats.ui.components.billingMessage
 import com.miferstlab.binauralbeats.ui.components.PremiumPlanButtons
 import com.miferstlab.binauralbeats.billing.PremiumPlan
@@ -241,16 +242,17 @@ fun SettingsScreen(
                 ) {
                     Column(Modifier.padding(16.dp)) {
                         Text(
-                            text = stringResource(
-                                if (state.isPremium) R.string.settings_premium_status_on
-                                else R.string.settings_premium_status_off
-                            ),
+                            text = if (state.isPremium) {
+                                stringResource(R.string.settings_premium_status_on)
+                            } else {
+                                stringResource(R.string.settings_premium_status_off, Entitlements.TRIAL_DAYS)
+                            },
                             style = MaterialTheme.typography.titleMedium,
                             color = MaterialTheme.colorScheme.onSurface
                         )
                         Spacer(Modifier.height(8.dp))
                         Text(
-                            text = stringResource(R.string.settings_premium_desc),
+                            text = stringResource(R.string.settings_premium_desc, Entitlements.TRIAL_DAYS),
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )

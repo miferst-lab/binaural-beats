@@ -73,8 +73,8 @@
 
     <string name="settings_section_premium">Premium</string>
     <string name="settings_premium_status_on">Premium odblokowane</string>
-    <string name="settings_premium_status_off">Brak subskrypcji — 7 dni pełnego dostępu od instalacji</string>
-    <string name="settings_premium_desc">Pierwsze 7 dni daje pełną aplikację za darmo. Potem do dalszego słuchania potrzebna jest subskrypcja Premium (miesięczna lub roczna, z 7-dniowym okresem próbnym).</string>
+    <string name="settings_premium_status_off">Brak subskrypcji — %1$d dni pełnego dostępu od instalacji</string>
+    <string name="settings_premium_desc">Pierwsze %1$d dni daje pełną aplikację za darmo. Potem do dalszego słuchania potrzebna jest subskrypcja Premium (miesięczna lub roczna, z 7-dniowym okresem próbnym).</string>
     <string name="settings_debug_unlock">Debug: zezwól na odblokowanie Premium</string>
     <string name="settings_debug_unlock_desc">Do testów bez Play Billing. Włącza lokalne odblokowanie zakupu.</string>
     <string name="settings_premium_active">Masz Premium</string>
@@ -88,7 +88,7 @@
     </plurals>
     <string name="trial_expired_banner">Okres próbny się skończył — wymagana subskrypcja</string>
     <string name="trial_expired_title">Okres próbny się skończył</string>
-    <string name="trial_expired_message">Twój darmowy 7-dniowy okres próbny dobiegł końca. Wykup subskrypcję Premium, aby dalej słuchać tonów binauralnych i dźwięków tła.</string>
+    <string name="trial_expired_message">Twój darmowy %1$d-dniowy okres próbny dobiegł końca. Wykup subskrypcję Premium, aby dalej słuchać tonów binauralnych i dźwięków tła.</string>
     <string name="trial_expired_ok">OK</string>
     <string name="bg_restricted_title">Dźwięk zatrzyma się po wygaszeniu ekranu</string>
     <string name="bg_restricted_message">Zużycie baterii przez Binaural Waves jest ustawione na „Ograniczone”. Android zatrzymuje wtedy odtwarzanie w tle kilka minut po wygaszeniu ekranu. Otwórz Informacje o aplikacji → Bateria i wybierz „Bez ograniczeń” (lub „Optymalizacja”).</string>

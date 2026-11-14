@@ -20,10 +20,10 @@ data class PlaybackState(
     /** Trial still active (computed; full access while true unless premium). */
     val isTrialActive: Boolean = true,
     /** Whole days left in trial (0 when expired / premium). */
-    val trialDaysRemaining: Int = 7,
+    val trialDaysRemaining: Int = Entitlements.TRIAL_DAYS,
     /** One-shot UI flag: trial expired, purchase required to play. */
     val showTrialExpiredDialog: Boolean = false
 ) {
-    /** App is usable (all modes, all ambients): Premium, or still within the 7-day trial. */
+    /** App is usable (all modes, all ambients): Premium, or still within the in-app trial. */
     val hasFullAccess: Boolean get() = isPremium || isTrialActive
 }

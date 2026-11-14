@@ -55,6 +55,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.miferstlab.binauralbeats.R
+import com.miferstlab.binauralbeats.data.Entitlements
 import com.miferstlab.binauralbeats.ui.components.billingMessage
 import com.miferstlab.binauralbeats.ui.components.PremiumPlanButtons
 import com.miferstlab.binauralbeats.billing.PremiumPlan
@@ -390,7 +391,7 @@ fun HomeScreen(
                 title = { Text(stringResource(R.string.trial_expired_title)) },
                 text = {
                     Column {
-                        Text(stringResource(R.string.trial_expired_message))
+                        Text(stringResource(R.string.trial_expired_message, Entitlements.TRIAL_DAYS))
                         billingMessage(state)?.let {
                             Spacer(Modifier.height(8.dp))
                             Text(it, style = MaterialTheme.typography.bodySmall)

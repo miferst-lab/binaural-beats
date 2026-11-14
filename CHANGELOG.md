@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.7.2 (versionCode 16)
+
+- In-app trial length is now a build-time setting: gradle property `binaural.trialDays` → `BuildConfig.TRIAL_DAYS`
+  → `Entitlements.TRIAL_DAYS`. Default stays **7** (production). Closed-test build:
+  `./gradlew bundleRelease -Pbinaural.trialDays=30` (versionName becomes `1.7.2-test`).
+- The trial is still measured from the stored install date (`trial_start_ms`), so an existing install simply
+  gets TRIAL_DAYS from its original start (e.g. a 10-day-old install of 1.7.1 gets 20 more days in the 30-day build).
+- In-app texts mentioning the trial length (settings status/description, trial-ended dialog; EN + PL) now use
+  the configured number. The Play subscription free-trial offer (7 days) is unchanged.
+
 ## 1.7.1
 
 - Play Billing Library upgraded 8.3.0 → 9.1.0 (supported for new apps/updates until 31 Aug 2028); no API changes needed.

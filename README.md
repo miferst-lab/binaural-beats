@@ -86,6 +86,7 @@ This app is not a medical device and is not medical advice. It does not diagnose
 
 ```bash
 ./gradlew bundleRelease   # app/build/outputs/bundle/release/app-release.aab (signed if keystore configured)
+./gradlew bundleRelease -Pbinaural.trialDays=30   # closed-test build: 30-day in-app trial, versionName gets "-test" (default without the flag: 7 days)
 ```
 
 Signing: create `keystore.properties` in the repo root (git-ignored; never commit it or the keystore):

@@ -19,7 +19,7 @@ Dziękuję, że pomagasz! Test trwa **co najmniej 14 dni** — ważne, żebyś p
 - Uruchamiaj aplikację **co najmniej co 2–3 dni**, najlepiej codziennie: włącz sesję (różne tryby), posłuchaj kilkanaście minut, spróbuj ambientów (dźwięki tła), timera, zmiany motywu (jasny/ciemny).
 - Używaj **słuchawek** — fale binauralne działają tylko na dwa osobne kanały (lewe/prawe ucho).
 - Sprawdź odtwarzanie przy wygaszonym ekranie i przy przełączeniu na inną aplikację.
-- Aplikacja daje **7 dni pełnego dostępu od instalacji**; potem pojawia się ekran subskrypcji (miesięczna 14,99 zł / roczna 99,99 zł, z 7-dniowym okresem próbnym).
+- Wersja testowa (1.7.2-test) daje **30 dni pełnego dostępu od instalacji** (wersja sklepowa: 7 dni), więc cały 14-dniowy test przejdziesz bez blokady; potem pojawia się ekran subskrypcji (miesięczna 14,99 zł / roczna 99,99 zł, z 7-dniowym okresem próbnym).
 - **Zakup w teście:** jeśli Twoje konto zostało dodane jako „tester licencji”, zakup jest **testowy i nic nie kosztuje** (subskrypcja odnawia się co kilka minut, potem wygasa). Jeśli nie jesteś pewien(-na) — **nie kupuj** i napisz do mnie, wyjaśnię, jak to sprawdzić.
 
 ## Jak dać opinię

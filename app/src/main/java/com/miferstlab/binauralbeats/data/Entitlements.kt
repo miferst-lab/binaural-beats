@@ -1,7 +1,10 @@
 package com.miferstlab.binauralbeats.data
 
+import com.miferstlab.binauralbeats.BuildConfig
+
 /**
- * Business model: 7-day free trial of the full app from first install, then purchase required.
+ * Business model: [TRIAL_DAYS]-day free trial (7 in production; build-time
+ * `-Pbinaural.trialDays=N`, e.g. 30 for the closed-test build) of the full app from first install, then purchase required.
  * There is no free tier and no per-track tier.
  *
  * During trial: full app access (all modes, all ambients, unlimited listening).
@@ -16,8 +19,17 @@ package com.miferstlab.binauralbeats.data
  * The old 30-minute per-session listen clock is retired.
  */
 object Entitlements {
-    /** Trial length from first install (wall-clock based, with rollback clamp). */
-    const val TRIAL_DURATION_MS: Long = 7L * 24L * 60L * 60L * 1000L
+    /** In-app trial length in days, from BuildConfig (gradle property `binaural.trialDays`, default 7). */
+    const val TRIAL_DAYS: Int = BuildConfig.TRIAL_DAYS
+
+    const val DAY_MS: Long = 24L * 60L * 60L * 1000L
+
+    /**
+     * Trial length from first install (wall-clock based, with rollback clamp).
+     * Always measured from the stored start date, so an existing install that already has
+     * [KEY_TRIAL_START] simply gets TRIAL_DAYS from that original start.
+     */
+    const val TRIAL_DURATION_MS: Long = TRIAL_DAYS * DAY_MS
 
     /**
      * Google Play Billing product id for premium unlock.
@@ -36,24 +48,27 @@ object Entitlements {
     const val KEY_TRIAL_START: String = "trial_start_ms"
     const val KEY_FURTHEST_NOW: String = "trial_furthest_now_ms"
 
-    /** The single gate: playback is allowed with Premium or during the 7-day trial. */
-    fun hasAccess(isPremium: Boolean, trialStartMs: Long, nowMs: Long): Boolean =
-        isPremium || isTrialActive(trialStartMs, nowMs)
+    /** The single gate: playback is allowed with Premium or during the in-app trial ([TRIAL_DAYS] days). */
+    fun hasAccess(
+        isPremium: Boolean,
+        trialStartMs: Long,
+        nowMs: Long,
+        trialDurationMs: Long = TRIAL_DURATION_MS
+    ): Boolean = isPremium || isTrialActive(trialStartMs, nowMs, trialDurationMs)
 
-    fun trialRemainingMs(trialStartMs: Long, nowMs: Long): Long {
-        if (trialStartMs <= 0L) return TRIAL_DURATION_MS
-        val end = trialStartMs + TRIAL_DURATION_MS
+    fun trialRemainingMs(trialStartMs: Long, nowMs: Long, trialDurationMs: Long = TRIAL_DURATION_MS): Long {
+        if (trialStartMs <= 0L) return trialDurationMs
+        val end = trialStartMs + trialDurationMs
         return (end - nowMs).coerceAtLeast(0L)
     }
 
-    fun isTrialActive(trialStartMs: Long, nowMs: Long): Boolean =
-        trialRemainingMs(trialStartMs, nowMs) > 0L
+    fun isTrialActive(trialStartMs: Long, nowMs: Long, trialDurationMs: Long = TRIAL_DURATION_MS): Boolean =
+        trialRemainingMs(trialStartMs, nowMs, trialDurationMs) > 0L
 
     /** Whole days remaining (ceil), for UI. 0 when expired. */
-    fun trialRemainingDays(trialStartMs: Long, nowMs: Long): Int {
-        val rem = trialRemainingMs(trialStartMs, nowMs)
+    fun trialRemainingDays(trialStartMs: Long, nowMs: Long, trialDurationMs: Long = TRIAL_DURATION_MS): Int {
+        val rem = trialRemainingMs(trialStartMs, nowMs, trialDurationMs)
         if (rem <= 0L) return 0
-        val dayMs = 24L * 60L * 60L * 1000L
-        return ((rem + dayMs - 1L) / dayMs).toInt().coerceAtLeast(1)
+        return ((rem + DAY_MS - 1L) / DAY_MS).toInt().coerceAtLeast(1)
     }
 }

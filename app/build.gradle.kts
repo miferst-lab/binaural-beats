@@ -17,6 +17,14 @@ fun signingValue(propKey: String, envKey: String): String? =
     (keystoreProps.getProperty(propKey) ?: System.getenv(envKey))?.takeIf { it.isNotBlank() }
 val releaseStoreFile = signingValue("storeFile", "BINAURAL_KEYSTORE_FILE")
 
+// In-app trial length (days from first install). Production default is 7.
+// Closed-test build: ./gradlew bundleRelease -Pbinaural.trialDays=30
+// Any non-default value adds "-test" to versionName so such a build is easy to spot.
+val defaultTrialDays = 7
+val trialDays: Int = (project.findProperty("binaural.trialDays") as String?)
+    ?.trim()?.toIntOrNull()?.also { require(it in 1..365) { "binaural.trialDays must be 1..365" } }
+    ?: defaultTrialDays
+
 android {
     namespace = "com.miferstlab.binauralbeats"
     compileSdk = 35
@@ -25,8 +33,11 @@ android {
         applicationId = "com.miferstlab.binauralbeats"
         minSdk = 26
         targetSdk = 35
-        versionCode = 15
-        versionName = "1.7.1"
+        versionCode = 16
+        versionName = "1.7.2"
+        if (trialDays != defaultTrialDays) versionNameSuffix = "-test"
+
+        buildConfigField("int", "TRIAL_DAYS", trialDays.toString())
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables {
