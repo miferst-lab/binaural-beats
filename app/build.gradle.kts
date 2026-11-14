@@ -33,16 +33,26 @@ android {
         applicationId = "com.miferstlab.binauralbeats"
         minSdk = 26
         targetSdk = 35
-        versionCode = 16
-        versionName = "1.7.2"
+        versionCode = 17
+        versionName = "1.8.0"
         if (trialDays != defaultTrialDays) versionNameSuffix = "-test"
 
         buildConfigField("int", "TRIAL_DAYS", trialDays.toString())
+
+        // Ship only the translated languages (drops stray library locales); keep in sync with
+        // res/xml/locales_config.xml.
+        resourceConfigurations += listOf("en", "pl", "de", "es", "fr", "it", "pt", "uk")
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables {
             useSupportLibrary = true
         }
+    }
+
+    bundle {
+        // All app languages stay in the base APK so the Android 13+ per-app language picker
+        // can switch instantly, without Play having to download a language split.
+        language { enableSplit = false }
     }
 
     signingConfigs {

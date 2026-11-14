@@ -143,6 +143,7 @@ app/src/main/java/com/miferstlab/binauralbeats/
 4. **ViewModel binding** — bind only after `startForegroundService`; `togglePlayPause` uses pause/resume.
 5. **POST_NOTIFICATIONS** — requested once, on first play (API 33+).
 6. **L/R + volume** — pure `FrequencyMath` helpers; soft amplitude ceiling (~0.9).
+   Sliders are perceptual: `VolumeCurve` maps slider position to gain over a 50 dB range (max gain 0.7).
 7. **Navigation** — Home/Settings/Credits via `rememberSaveable`, system Back supported.
 8. **JVM tests** — `FrequencyMathTest`, `BinauralModeTest`, `EntitlementsTest`, `AmbientSoundTest`.
 

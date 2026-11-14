@@ -46,7 +46,7 @@ class BinauralModeTest {
         val mode = BinauralMode.SLEEP
         assertEquals(3f, FrequencyMath.beatFromEars(mode.leftHz(), mode.rightHz()), 0.001f)
         assertEquals(180f, (mode.leftHz() + mode.rightHz()) / 2f, 0.001f)
-        assertEquals(0.22f, mode.defaultVolume, 0f)
+        assertEquals(0.60f, mode.defaultVolume, 0f)
     }
 
     @Test

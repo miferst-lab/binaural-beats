@@ -23,6 +23,7 @@ import com.miferstlab.binauralbeats.audio.BinauralAudioEngine
 import com.miferstlab.binauralbeats.data.AmbientSound
 import com.miferstlab.binauralbeats.data.BinauralMode
 import com.miferstlab.binauralbeats.data.Entitlements
+import com.miferstlab.binauralbeats.data.VolumeCurve
 
 /**
  * Foreground service so binaural tones continue with the screen off.
@@ -87,7 +88,7 @@ class BinauralPlaybackService : Service() {
                 val beat = intent.getFloatExtra(EXTRA_BEAT, currentMode.beatHz)
                 val newMix = intent.getBooleanExtra(EXTRA_MIX, true)
                 val ambientName = intent.getStringExtra(EXTRA_AMBIENT)
-                val ambientVol = intent.getFloatExtra(EXTRA_AMBIENT_VOLUME, 0.35f)
+                val ambientVol = intent.getFloatExtra(EXTRA_AMBIENT_VOLUME, VolumeCurve.DEFAULT_AMBIENT_POSITION)
 
                 // Promote to FGS immediately (Android 8+/14 timeout).
                 startAsForeground()
@@ -97,7 +98,7 @@ class BinauralPlaybackService : Service() {
                     currentMode.leftHz(carrier, beat),
                     currentMode.rightHz(carrier, beat)
                 )
-                engine.setVolume(volume)
+                engine.setVolume(VolumeCurve.gainForSlider(volume))
 
                 // If mix mode changed while a session exists, rebuild AudioTrack attributes.
                 if (engine.isSessionActive() && newMix != mixWithOtherApps) {
@@ -137,7 +138,7 @@ class BinauralPlaybackService : Service() {
                 startTrialGuard()
             }
             ACTION_UPDATE -> {
-                val volume = intent.getFloatExtra(EXTRA_VOLUME, 0.35f)
+                val volume = intent.getFloatExtra(EXTRA_VOLUME, currentMode.defaultVolume)
                 val carrier = intent.getFloatExtra(EXTRA_CARRIER, currentMode.carrierHz)
                 val beat = intent.getFloatExtra(EXTRA_BEAT, currentMode.beatHz)
                 val modeName = intent.getStringExtra(EXTRA_MODE)
@@ -149,11 +150,11 @@ class BinauralPlaybackService : Service() {
                     currentMode.leftHz(carrier, beat),
                     currentMode.rightHz(carrier, beat)
                 )
-                engine.setVolume(volume)
+                engine.setVolume(VolumeCurve.gainForSlider(volume))
 
                 val ambientName = intent.getStringExtra(EXTRA_AMBIENT)
                 val hasAmbientVol = intent.hasExtra(EXTRA_AMBIENT_VOLUME)
-                val ambientVol = intent.getFloatExtra(EXTRA_AMBIENT_VOLUME, 0.35f)
+                val ambientVol = intent.getFloatExtra(EXTRA_AMBIENT_VOLUME, VolumeCurve.DEFAULT_AMBIENT_POSITION)
                 if (ambientName != null || hasAmbientVol) {
                     applyAmbient(
                         ambientName ?: currentAmbient.prefsValue,
@@ -229,7 +230,7 @@ class BinauralPlaybackService : Service() {
         }
         currentAmbient = ambient
         if (volume != null) {
-            ambientPlayer.setVolume(volume)
+            ambientPlayer.setVolume(VolumeCurve.gainForSlider(volume))
         }
         ambientPlayer.setAmbient(ambient)
         if (playing && ambient != AmbientSound.OFF) {
@@ -355,7 +356,7 @@ class BinauralPlaybackService : Service() {
             beat: Float,
             mixWithOtherApps: Boolean,
             ambient: AmbientSound = AmbientSound.OFF,
-            ambientVolume: Float = 0.35f
+            ambientVolume: Float = VolumeCurve.DEFAULT_AMBIENT_POSITION
         ): Intent = Intent(context, BinauralPlaybackService::class.java).apply {
             action = ACTION_START
             putExtra(EXTRA_MODE, mode.name)

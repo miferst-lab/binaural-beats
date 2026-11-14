@@ -20,6 +20,7 @@ import com.miferstlab.binauralbeats.data.BinauralMode
 import com.miferstlab.binauralbeats.data.Entitlements
 import com.miferstlab.binauralbeats.data.FrequencyMath
 import com.miferstlab.binauralbeats.data.PlaybackState
+import com.miferstlab.binauralbeats.data.VolumeCurve
 import com.miferstlab.binauralbeats.service.BinauralPlaybackService
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -105,13 +106,25 @@ class BinauralViewModel(application: Application) : AndroidViewModel(application
                 prefs.getString(KEY_APPEARANCE_MODE, AppearanceMode.NIGHT.prefsValue)
             ),
             ambient = AmbientSound.fromPrefs(prefs.getString(KEY_AMBIENT, AmbientSound.OFF.prefsValue)),
-            ambientVolume = FrequencyMath.clampVolume(
-                prefs.getFloat(KEY_AMBIENT_VOLUME, 0.35f)
-            ),
+            ambientVolume = loadAmbientVolumePosition(),
             isPremium = premium,
             isTrialActive = trialActive,
             trialDaysRemaining = if (premium) 0 else Entitlements.trialRemainingDays(trialStartMs, now)
         )
+    }
+
+    /** Slider position for ambient volume, migrating the pre-1.8.0 linear gain once. */
+    private fun loadAmbientVolumePosition(): Float {
+        val stored = if (prefs.contains(KEY_AMBIENT_VOLUME_POS)) prefs.getFloat(KEY_AMBIENT_VOLUME_POS, 0f) else null
+        val legacy = if (prefs.contains(KEY_AMBIENT_VOLUME_LEGACY)) prefs.getFloat(KEY_AMBIENT_VOLUME_LEGACY, 0f) else null
+        val position = VolumeCurve.migratedPosition(stored, legacy)
+        if (stored == null && legacy != null) {
+            prefs.edit()
+                .putFloat(KEY_AMBIENT_VOLUME_POS, position)
+                .remove(KEY_AMBIENT_VOLUME_LEGACY)
+                .apply()
+        }
+        return position
     }
 
     /** Persist first-install / trial start once; never move backwards. */
@@ -210,7 +223,7 @@ class BinauralViewModel(application: Application) : AndroidViewModel(application
 
     fun setAmbientVolume(volume: Float) {
         val clamped = FrequencyMath.clampVolume(volume)
-        prefs.edit().putFloat(KEY_AMBIENT_VOLUME, clamped).apply()
+        prefs.edit().putFloat(KEY_AMBIENT_VOLUME_POS, clamped).apply()
         _state.update { it.copy(ambientVolume = clamped) }
         if (sessionActive) {
             pushUpdateToService()
@@ -399,7 +412,10 @@ class BinauralViewModel(application: Application) : AndroidViewModel(application
         private const val PREFS_NAME = Entitlements.PREFS_NAME
         private const val KEY_APPEARANCE_MODE = "appearance_mode"
         private const val KEY_AMBIENT = "ambient"
-        private const val KEY_AMBIENT_VOLUME = "ambient_volume"
+        /** ≤ 1.7.x: linear gain. Migrated to [KEY_AMBIENT_VOLUME_POS] on first launch of 1.8.0. */
+        private const val KEY_AMBIENT_VOLUME_LEGACY = "ambient_volume"
+        /** ≥ 1.8.0: slider position 0..1 on the perceptual [VolumeCurve]. */
+        private const val KEY_AMBIENT_VOLUME_POS = "ambient_volume_pos"
         private const val KEY_PREMIUM = Entitlements.KEY_PREMIUM
         private const val KEY_DEBUG_UNLOCK = "debug_premium_unlock"
         private const val KEY_TRIAL_START = Entitlements.KEY_TRIAL_START

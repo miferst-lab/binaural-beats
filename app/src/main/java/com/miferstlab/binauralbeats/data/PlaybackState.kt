@@ -10,7 +10,7 @@ data class PlaybackState(
     val keepScreenOn: Boolean = false,
     val appearanceMode: AppearanceMode = AppearanceMode.NIGHT,
     val ambient: AmbientSound = AmbientSound.OFF,
-    val ambientVolume: Float = 0.35f,
+    val ambientVolume: Float = VolumeCurve.DEFAULT_AMBIENT_POSITION,
     /** SharedPreferences / Billing entitlement. */
     val isPremium: Boolean = false,
     /** Plans with runtime prices from Play (empty until loaded / unavailable). */

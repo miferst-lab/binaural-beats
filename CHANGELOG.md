@@ -1,5 +1,24 @@
 # Changelog
 
+## 1.8.0 (versionCode 17)
+
+- **Perceptual volume curve** (`data/VolumeCurve.kt`) for the main and the ambient slider. The slider stores a
+  position s (0..1, shown as s·100 %); the audio gain is `0.7 · 10^(50 dB · (s − 1) / 20)` for s ≥ 5 %, faded
+  linearly to silence below 5 %, 0 at s = 0. 1 % of slider = 0.5 dB, so the quiet end is usable: the old linear
+  gains 1 %…2 % now sit at about 26 %…38 % of the slider. Max gain 0.7 (≈ −3 dB headroom vs. before).
+- Mode default volumes are now slider positions about 10 dB quieter than the old defaults (Relax/Focus 68 %,
+  Reading 67 %, Energy 69 %, Sleep 60 %, Meditation/Custom 65 %); default ambient 68 %.
+- Stored ambient volume (`ambient_volume`, linear gain) is migrated once to `ambient_volume_pos` keeping the same
+  loudness (values above the new max clamp to 100 %).
+- **New languages**: German, Spanish, French, Italian, Portuguese and Ukrainian (all UI strings, ambient and
+  category names, plurals). English stays the default, Polish unchanged. `res/xml/locales_config.xml` +
+  `android:localeConfig` enable the Android 13+ per-app language picker; `resourceConfigurations` limits shipped
+  locales to these 8, and the bundle language split is off so switching language needs no download.
+  Note: `tools/gen_ambient_kotlin.py` only regenerates EN/PL ambient names — new tracks need manual entries in
+  the other `values-*/strings.xml` (`TranslationsTest` fails until they exist).
+- Tests: `VolumeCurveTest`, `TranslationsTest` (keys, format arguments, plural categories, locale config).
+- Store: `store/LISTING_TRANSLATIONS.md` (short + full descriptions in DE/ES/FR/IT/PT-BR/UK).
+
 ## 1.7.2 (versionCode 16)
 
 - In-app trial length is now a build-time setting: gradle property `binaural.trialDays` → `BuildConfig.TRIAL_DAYS`

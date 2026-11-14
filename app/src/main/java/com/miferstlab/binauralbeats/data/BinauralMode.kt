@@ -20,6 +20,7 @@ enum class BinauralMode(
     val descriptionRes: String,
     val carrierHz: Float,
     val beatHz: Float,
+    /** Default slider position (0..1, perceptual — see [VolumeCurve]), not a linear gain. */
     val defaultVolume: Float
 ) {
     RELAX(
@@ -27,49 +28,49 @@ enum class BinauralMode(
         descriptionRes = "mode_relax_desc",
         carrierHz = 220f,
         beatHz = 9f,
-        defaultVolume = 0.35f
+        defaultVolume = 0.68f
     ),
     FOCUS(
         displayNameRes = "mode_focus",
         descriptionRes = "mode_focus_desc",
         carrierHz = 220f,
         beatHz = 16f,
-        defaultVolume = 0.35f
+        defaultVolume = 0.68f
     ),
     READING(
         displayNameRes = "mode_reading",
         descriptionRes = "mode_reading_desc",
         carrierHz = 210f,
         beatHz = 13f,
-        defaultVolume = 0.32f
+        defaultVolume = 0.67f
     ),
     ENERGY(
         displayNameRes = "mode_energy",
         descriptionRes = "mode_energy_desc",
         carrierHz = 230f,
         beatHz = 22f,
-        defaultVolume = 0.38f
+        defaultVolume = 0.69f
     ),
     SLEEP(
         displayNameRes = "mode_sleep",
         descriptionRes = "mode_sleep_desc",
         carrierHz = 180f,
         beatHz = 3f,
-        defaultVolume = 0.22f
+        defaultVolume = 0.60f
     ),
     MEDITATION(
         displayNameRes = "mode_meditation",
         descriptionRes = "mode_meditation_desc",
         carrierHz = 200f,
         beatHz = 6f,
-        defaultVolume = 0.30f
+        defaultVolume = 0.65f
     ),
     CUSTOM(
         displayNameRes = "mode_custom",
         descriptionRes = "mode_custom_desc",
         carrierHz = 200f,
         beatHz = 10f,
-        defaultVolume = 0.30f
+        defaultVolume = 0.65f
     );
 
     /**
