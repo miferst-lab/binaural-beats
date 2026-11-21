@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.8.1 (versionCode 18)
+
+- Target and compile SDK raised from 35 to 36 so Google Play accepts the closed-test bundle.
+
 ## 1.8.0 (versionCode 17)
 
 - **Perceptual volume curve** (`data/VolumeCurve.kt`) for the main and the ambient slider. The slider stores a

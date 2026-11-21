@@ -27,14 +27,14 @@ val trialDays: Int = (project.findProperty("binaural.trialDays") as String?)
 
 android {
     namespace = "com.miferstlab.binauralbeats"
-    compileSdk = 35
+    compileSdk = 36
 
     defaultConfig {
         applicationId = "com.miferstlab.binauralbeats"
         minSdk = 26
-        targetSdk = 35
-        versionCode = 17
-        versionName = "1.8.0"
+        targetSdk = 36
+        versionCode = 18
+        versionName = "1.8.1"
         if (trialDays != defaultTrialDays) versionNameSuffix = "-test"
 
         buildConfigField("int", "TRIAL_DAYS", trialDays.toString())

@@ -3,7 +3,7 @@
 Android app (Kotlin + Jetpack Compose, Material 3) that generates stereo sine tones with an L/R frequency difference — the classic **binaural beat** — layered with a library of real-world ambient soundscapes.
 
 **applicationId:** `com.miferstlab.binauralbeats`  
-**minSdk 26 · targetSdk 35 · Gradle Kotlin DSL**
+**minSdk 26 · targetSdk 36 · Gradle Kotlin DSL**
 
 ---
 
