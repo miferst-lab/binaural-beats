@@ -4,8 +4,6 @@ import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -14,6 +12,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
@@ -70,7 +69,7 @@ import com.miferstlab.binauralbeats.ui.theme.GalaxyBackdrop
 import com.miferstlab.binauralbeats.ui.theme.glassSurfaceColor
 import com.miferstlab.binauralbeats.ui.theme.NebulaMagenta
 
-@OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun HomeScreen(
     state: PlaybackState,
@@ -117,7 +116,8 @@ fun HomeScreen(
                     )
                 )
             },
-            containerColor = Color.Transparent
+            containerColor = Color.Transparent,
+            contentColor = MaterialTheme.colorScheme.onBackground
         ) { padding ->
             Column(
                 modifier = Modifier
@@ -136,10 +136,12 @@ fun HomeScreen(
                         .padding(top = 4.dp, bottom = 8.dp)
                 )
 
-                FlowRow(
+                // Single scrollable row: on narrow/square screens "Custom" no longer wraps alone.
+                Row(
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    verticalArrangement = Arrangement.spacedBy(8.dp),
-                    modifier = Modifier.fillMaxWidth()
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .horizontalScroll(rememberScrollState())
                 ) {
                     BinauralMode.entries.forEach { mode ->
                         val selected = state.mode == mode
@@ -147,7 +149,13 @@ fun HomeScreen(
                         FilterChip(
                             selected = selected,
                             onClick = { onModeSelected(mode) },
-                            label = { Text(stringResource(modeTitleRes(mode))) },
+                            label = {
+                                Text(
+                                    text = stringResource(modeTitleRes(mode)),
+                                    maxLines = 1,
+                                    softWrap = false
+                                )
+                            },
                             border = BorderStroke(
                                 width = if (selected) 1.5.dp else 1.dp,
                                 color = Accent.chipBorder(selected, accent, MaterialTheme.colorScheme.outline)
@@ -247,7 +255,10 @@ fun HomeScreen(
 
                 Card(
                     modifier = Modifier.fillMaxWidth(),
-                    colors = CardDefaults.cardColors(containerColor = glassSurface),
+                    colors = CardDefaults.cardColors(
+                        containerColor = glassSurface,
+                        contentColor = MaterialTheme.colorScheme.onSurface
+                    ),
                     border = BorderStroke(1.dp, Accent.cardBorder(Accent.teal, 0.28f))
                 ) {
                     Column(modifier = Modifier.padding(horizontal = 16.dp, vertical = 14.dp)) {
@@ -263,7 +274,8 @@ fun HomeScreen(
                             Spacer(Modifier.width(8.dp))
                             Text(
                                 text = stringResource(R.string.ambient_section),
-                                style = MaterialTheme.typography.titleMedium
+                                style = MaterialTheme.typography.titleMedium,
+                                color = MaterialTheme.colorScheme.onSurface
                             )
                         }
 
@@ -296,14 +308,18 @@ fun HomeScreen(
                     Spacer(Modifier.height(12.dp))
                     Card(
                         modifier = Modifier.fillMaxWidth(),
-                        colors = CardDefaults.cardColors(containerColor = glassSurface),
+                        colors = CardDefaults.cardColors(
+                            containerColor = glassSurface,
+                            contentColor = MaterialTheme.colorScheme.onSurface
+                        ),
                         border = BorderStroke(1.dp, Accent.cardBorder(Accent.violet, 0.22f))
                     ) {
                         Column(modifier = Modifier.padding(horizontal = 16.dp, vertical = 14.dp)) {
                             Text(
                                 text = stringResource(R.string.carrier_freq) +
                                     ": ${state.customCarrierHz.toInt()} Hz",
-                                style = MaterialTheme.typography.titleMedium
+                                style = MaterialTheme.typography.titleMedium,
+                                color = MaterialTheme.colorScheme.onSurface
                             )
                             Slider(
                                 value = state.customCarrierHz,
@@ -319,7 +335,8 @@ fun HomeScreen(
                             Text(
                                 text = stringResource(R.string.beat_freq) +
                                     ": ${"%.1f".format(state.customBeatHz)} Hz",
-                                style = MaterialTheme.typography.titleMedium
+                                style = MaterialTheme.typography.titleMedium,
+                                color = MaterialTheme.colorScheme.onSurface
                             )
                             Slider(
                                 value = state.customBeatHz,
@@ -423,7 +440,10 @@ private fun VolumeCard(
 ) {
     Card(
         modifier = Modifier.fillMaxWidth(),
-        colors = CardDefaults.cardColors(containerColor = glassSurface),
+        colors = CardDefaults.cardColors(
+            containerColor = glassSurface,
+            contentColor = MaterialTheme.colorScheme.onSurface
+        ),
         border = BorderStroke(1.dp, Accent.cardBorder(accent, 0.18f))
     ) {
         Column(modifier = Modifier.padding(horizontal = 16.dp, vertical = 14.dp)) {
@@ -441,7 +461,8 @@ private fun VolumeCard(
                     Spacer(Modifier.width(8.dp))
                     Text(
                         text = title,
-                        style = MaterialTheme.typography.titleMedium
+                        style = MaterialTheme.typography.titleMedium,
+                        color = MaterialTheme.colorScheme.onSurface
                     )
                 }
                 Text(
@@ -483,7 +504,8 @@ private fun VolumeSliderRow(
         ) {
             Text(
                 text = title,
-                style = MaterialTheme.typography.titleSmall
+                style = MaterialTheme.typography.titleSmall,
+                color = MaterialTheme.colorScheme.onSurface
             )
             Text(
                 text = "${(volume * 100).toInt()}%",

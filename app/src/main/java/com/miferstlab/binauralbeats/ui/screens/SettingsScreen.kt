@@ -103,7 +103,8 @@ fun SettingsScreen(
                     )
                 )
             },
-            containerColor = Color.Transparent
+            containerColor = Color.Transparent,
+            contentColor = MaterialTheme.colorScheme.onBackground
         ) { padding ->
             Column(
                 modifier = Modifier
@@ -121,7 +122,10 @@ fun SettingsScreen(
 
                 Card(
                     modifier = Modifier.fillMaxWidth(),
-                    colors = CardDefaults.cardColors(containerColor = glassSurface),
+                    colors = CardDefaults.cardColors(
+                        containerColor = glassSurface,
+                        contentColor = MaterialTheme.colorScheme.onSurface
+                    ),
                     border = BorderStroke(1.dp, Accent.cardBorder(Accent.violet, 0.2f))
                 ) {
                     Column(Modifier.padding(horizontal = 16.dp, vertical = 14.dp)) {
@@ -165,7 +169,10 @@ fun SettingsScreen(
 
                 Card(
                     modifier = Modifier.fillMaxWidth(),
-                    colors = CardDefaults.cardColors(containerColor = glassSurface),
+                    colors = CardDefaults.cardColors(
+                        containerColor = glassSurface,
+                        contentColor = MaterialTheme.colorScheme.onSurface
+                    ),
                     border = BorderStroke(1.dp, Accent.cardBorder(Accent.cyan, 0.18f))
                 ) {
                     ListItem(
@@ -237,7 +244,10 @@ fun SettingsScreen(
 
                 Card(
                     modifier = Modifier.fillMaxWidth(),
-                    colors = CardDefaults.cardColors(containerColor = glassSurface),
+                    colors = CardDefaults.cardColors(
+                        containerColor = glassSurface,
+                        contentColor = MaterialTheme.colorScheme.onSurface
+                    ),
                     border = BorderStroke(1.dp, Accent.cardBorder(Accent.violet, 0.22f))
                 ) {
                     Column(Modifier.padding(16.dp)) {
@@ -324,7 +334,10 @@ fun SettingsScreen(
 
                 Card(
                     modifier = Modifier.fillMaxWidth(),
-                    colors = CardDefaults.cardColors(containerColor = glassSurface),
+                    colors = CardDefaults.cardColors(
+                        containerColor = glassSurface,
+                        contentColor = MaterialTheme.colorScheme.onSurface
+                    ),
                     border = BorderStroke(1.dp, Accent.cardBorder(Accent.violet, 0.16f))
                 ) {
                     Column(Modifier.padding(16.dp)) {

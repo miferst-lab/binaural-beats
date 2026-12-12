@@ -69,7 +69,8 @@ fun CreditsScreen(onBack: () -> Unit) {
                     )
                 )
             },
-            containerColor = Color.Transparent
+            containerColor = Color.Transparent,
+            contentColor = MaterialTheme.colorScheme.onBackground
         ) { padding ->
             LazyColumn(
                 modifier = Modifier
@@ -103,11 +104,18 @@ fun CreditsScreen(onBack: () -> Unit) {
                                 .padding(vertical = 4.dp)
                                 .semantics { contentDescription = linkCd }
                                 .clickable { runCatching { uriHandler.openUri(sound.sourceUrl) } },
-                            colors = CardDefaults.cardColors(containerColor = glassSurface),
+                            colors = CardDefaults.cardColors(
+                                containerColor = glassSurface,
+                                contentColor = MaterialTheme.colorScheme.onSurface
+                            ),
                             border = BorderStroke(1.dp, Accent.cardBorder(Accent.violet, 0.16f))
                         ) {
                             Column(Modifier.padding(horizontal = 14.dp, vertical = 10.dp)) {
-                                Text(name, style = MaterialTheme.typography.titleSmall)
+                                Text(
+                                    text = name,
+                                    style = MaterialTheme.typography.titleSmall,
+                                    color = MaterialTheme.colorScheme.onSurface
+                                )
                                 Text(
                                     text = stringResource(
                                         R.string.credits_item_source,

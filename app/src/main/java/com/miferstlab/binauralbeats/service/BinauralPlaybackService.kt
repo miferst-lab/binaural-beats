@@ -174,7 +174,19 @@ class BinauralPlaybackService : Service() {
                 }
             }
         }
-        return START_STICKY
+        // Not sticky: a restart with a null intent would only show an idle notification (no audio).
+        return START_NOT_STICKY
+    }
+
+    /**
+     * App swiped away from Recents: stop audio instead of leaving it playing with no UI.
+     * Screen-off and switching to another app do not remove the task, so background playback is unaffected.
+     */
+    override fun onTaskRemoved(rootIntent: Intent?) {
+        mainHandler.removeCallbacks(trialGuard)
+        stopPlayback()
+        stopSelf()
+        super.onTaskRemoved(rootIntent)
     }
 
     fun isPlaying(): Boolean = engine.isRunning()
